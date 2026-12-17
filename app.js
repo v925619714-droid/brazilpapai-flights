@@ -381,6 +381,7 @@ addHelp($('fresh'),'Календарь Туту',':scope > p');
 addHelp($('compare'),'Порядок сортировки','#method');
 addHelp($('calendar'),'Цены по датам',':scope > p');
 addHelp(document.querySelector('#compare .budget'),'Доплаты',':scope > p');
-addHelp(document.querySelector('#apply section'),'Что написать в заявке','p:last-of-type');
+addHelp(document.querySelector('#apply section'),'Что написать в заявке','.instructions');
+$('example').onclick=()=>switchView('best');
 addHelp($('pick'),'Источники и проверка цен',Array.from($('accuracy').children).slice(1));
 $('accuracy').remove();

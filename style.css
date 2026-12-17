@@ -198,3 +198,43 @@ body:has(dialog[open]){overflow:hidden}
 .guide.explained>summary:after{margin-left:auto}
 #helpText>div+div{margin-top:12px}
 #helpText .planNotes h4{margin-top:18px}
+
+/* Заявка на разбор */
+nav b{display:flex;align-items:center;gap:7px}
+.order{background:#ffdf80;color:#053d38;border:0;font-weight:700}
+.order:hover,#apply .cta:hover{background:#fff0bf}
+#apply section{display:grid;grid-template-columns:1.28fr 1fr;gap:6%;align-items:center;padding:56px 0}
+#apply h2{font-size:clamp(34px,4vw,54px);max-width:20ch;text-wrap:balance}
+#apply p{margin:18px 0 24px;max-width:54ch}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions .cta{font-size:16px;margin:0;padding:13px 18px}
+.capacity{font-size:14px;color:#c6e4da;margin-top:16px}
+.sample{color:#103e39;background:#fffdf6;border-radius:20px;padding:24px 28px;box-shadow:0 12px 0 #ffffff17}
+.sample small,.sample a{color:#076452}
+.sample img{float:right}
+.sample h3{margin:20px 0;padding-bottom:18px;border-bottom:2px dashed #c5d6cd;clear:both}
+.sample div{display:flex;justify-content:space-between;gap:10px;margin:10px 0;font-size:16px}
+.sample b{text-align:right}
+.sample a{display:block;margin-top:18px;border-top:2px dashed #c5d6cd;padding-top:16px;font-weight:700}
+#apply section>.question{top:9px;right:0}
+@media(max-width:900px){
+#apply section{grid-template-columns:1fr;gap:24px;padding:22px 0 40px}
+#apply h2{max-width:22ch}
+#apply section>.question{top:14px}
+.sample{max-width:560px}
+}
+@media(max-width:600px){
+nav b{gap:4px;font-size:15px}
+nav img{width:26px;height:26px}
+.order{font-size:12px;padding:7px 12px;text-align:center;line-height:1.3}
+.order span{display:block}
+#apply small{font-size:11px}
+#apply h2{font-size:32px}
+#apply p{font-size:16px;margin:12px 0 18px}
+.actions{display:grid}
+.actions .cta{text-align:center}
+.sample{padding:18px}
+.sample div,.capacity{font-size:14px}
+.sample a{font-size:15px}
+.sample h3{font-size:21px}
+}
