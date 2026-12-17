@@ -66,25 +66,33 @@ function legHTML(r,i,live=false){
  if(s.code!==geo[next][2])warnings.push('Переезд через границу');
  return route+'<div class="stop '+(warnings.length?'attention':'')+'"><b>Пересадка · '+airportInfo(b).city+' · '+duration(s.minutes)+'</b>'+(warnings.length?'<div>'+warnings.join(' · ')+'</div>':'')+transferHTML(b,next,s.minutes)+'</div>';
 }
+function contact(d,legs,weight){
+ const parts=['#БразилПапай Хочу бесплатный разбор маршрута Москва → Флорианополис'];
+ if(d)parts.push('Вылет '+date(d)+'.2027');
+ if(legs)parts.push('Рейсы '+legs.map(l=>l[4]).join(' / '));
+ parts.push('Возраст детей — ', 'Багаж — '+(weight?weight+' кг':''),'Питомец — ','Бюджет — ');
+ $('contact').href='https://t.me/volbir_ai?text='+encodeURIComponent(parts.join('\n'));
+}
 function detail(){
  const r=selected=ordered[position];
- $('contact').href='https://t.me/volbir_ai?text='+encodeURIComponent('#БразилПапай Хочу бесплатный разбор маршрута Москва → Флорианополис');
+ contact(day);
  $('pager').hidden=ordered.length<2;
  $('position').textContent=(position+1)+' / '+ordered.length;
  $('prev').disabled=!position;$('next').disabled=position>=ordered.length-1;
  $('count').textContent='Подходит вариантов · '+ordered.length;
  $('luggage').hidden=!r;
  if(!r){
-  $('choice').textContent='Нет предложений по этим условиям. Уменьшите вес чемодана, измените дату или выберите варианты с доплатой.';
+  $('choice').innerHTML='Нет предложений по этим условиям. Уменьшите вес чемодана, измените дату или выберите варианты с доплатой.<p><button id="emptyReset">Сбросить фильтры</button></p>';
+  $('emptyReset').onclick=clearFilters;
   $('luggage').innerHTML='';$('map').innerHTML='';$('caption').textContent='Нет данных';budget();return
  }
  map(r);
  const diff=r.price-Math.min(...ordered.map(v=>v.price));
  const delta=diff?'На '+rub(diff)+' дороже самого дешёвого тарифа в выборке.':'Минимальный тариф в этой выборке.';
  const more=r.price>r.base?'<p class="attention">Выбран другой тариф на те же рейсы. Разница с исходной ценой '+rub(r.base)+' составляет '+rub(r.price-r.base)+' за семью. Она уже включена в стоимость билетов.</p>':'';
- $('choice').innerHTML='<small>'+date(r.day)+'.2027 · '+(countries[via]||'Все страны')+' · 4 пассажира</small><h3>'+fareText(r)+' · '+duration(r.time)+'</h3><p>'+delta+' Время местное. '+(r.self?'Самостоятельная пересадка. Уточните повторную регистрацию и получение багажа.':'Проверьте, оформляются ли рейсы единым билетом.')+'</p>'+matched(r.idx)+more+(r.plus?'<p class="attention">Цена без возможных доплат за багаж. Сумма пока неполная.</p>':'')+r.legs.map((_,i)=>legHTML(r,i)).join('')+'<div class="checks"><a target="_blank" rel="noopener" href="https://travel.yandex.ru/avia/search/result/?adult_seats=2&children_seats=2&fromId=c213&infant_seats=0&klass=economy&oneway=1&salesChannel=B2C&toId=c26402&when='+r.day+'">Проверить цену на Яндексе</a><a target="_blank" rel="noopener" href="https://www.aviasales.ru/search/MOW'+date(r.day).replace('.','')+'FLN22">Сравнить на Авиасейлс</a>'+tutuLink(r.day,'Поиск на Туту')+'<a href="#dates">К календарю</a></div>';
+ $('choice').innerHTML='<small>'+date(r.day)+'.2027 · '+(countries[via]||'Все страны')+' · 4 пассажира</small><h3>'+fareText(r)+' · '+duration(r.time)+'</h3><p>'+delta+' Время местное. '+(r.self?'Самостоятельная пересадка. Уточните повторную регистрацию и получение багажа.':'Проверьте, оформляются ли рейсы единым билетом.')+'</p>'+matched(r.idx)+more+(r.plus?'<p class="attention">Здесь только билеты. Сумма с вашими доплатами — в калькуляторе.</p>':'')+r.legs.map((_,i)=>legHTML(r,i)).join('')+'<div class="checks"><a target="_blank" rel="noopener" href="https://travel.yandex.ru/avia/search/result/?adult_seats=2&children_seats=2&fromId=c213&infant_seats=0&klass=economy&oneway=1&salesChannel=B2C&toId=c26402&when='+r.day+'">Проверить цену на Яндексе</a><a target="_blank" rel="noopener" href="https://www.aviasales.ru/search/MOW'+date(r.day).replace('.','')+'FLN22">Сравнить на Авиасейлс</a>'+tutuLink(r.day,'Поиск на Туту')+'<a href="#dates">К календарю</a></div>';
  $('luggage').innerHTML=bagsHTML(r.idx);
- $('contact').href='https://t.me/volbir_ai?text='+encodeURIComponent('#БразилПапай Хочу бесплатный разбор маршрута Москва → Флорианополис.\nСмотрю вариант '+date(r.day)+'.2027 · '+r.legs.map(l=>l[4]).join(' / ')+'\nОткуда и куда — \nДаты — \nВзрослые и возраст детей — \nБагаж — '+$('weight').value+' кг\nПитомец — \nБюджет — ');
+ contact(r.day,r.legs,$('weight').value);
  budget()
 }
 function show(idx){
@@ -92,18 +100,22 @@ function show(idx){
  $('method').textContent=['Сначала варианты в пределах 12 часов от самого быстрого. Среди них я предпочитаю один аэропорт на пересадке, меньше рейсов и затем меньшую цену.','От меньшей цены билетов к большей, даже если дорога займёт несколько дней.','Остановка от 12 часов в выбранной стране. Часть времени уйдёт на формальности и дорогу.'][mode]+($('rule').value==='manual'?' Сравнение по цене билетов до индивидуальных доплат.':'');
  if($('petFilter').checked)$('method').textContent+=' Скрыты Wizz Air, easyJet, Emirates и Qatar Airways. У остальных перевозчиков проверьте ограничения и наличие мест для питомца.';
  prepare();ordered=rank(day,via);position=Math.max(0,ordered.findIndex(r=>r.idx===idx));detail();
+ $('calendarMode').textContent='Режим «'+$('tabs').children[mode].textContent+'». Для каждой даты и страны показана цена первого подходящего маршрута в этом режиме.';
+ $('lowest').hidden=mode===1;
  $('dates').innerHTML=days.map(d=>{let v=rank(d,via)[0];return '<button data-day="'+d+'" aria-pressed="'+(day===d)+'">'+date(d)+'<b>'+(v?fareText(v):'Нет данных')+'</b></button>'}).join('');
  $('list').innerHTML=Object.entries(countries).map(([k,name])=>({k,name,v:rank(day,k)[0]})).sort((a,b)=>(a.v?.price??Infinity)-(b.v?.price??Infinity)).map(({k,name,v})=>'<button class="row" data-via="'+k+'" aria-pressed="'+(via===k)+'" '+(!v&&via!==k?'disabled':'')+'><b>'+name+'</b><span>'+(v?date(v.day)+' · '+duration(v.time)+(v.change?' · смена аэропорта':''):'Нет данных в этом режиме')+'</span><b>'+(v?fareText(v):'—')+'</b></button>').join('');
 }
 document.querySelectorAll('#tabs button').forEach((b,i)=>b.onclick=()=>{mode=i;show()});
 for(const key of ['day','via'])$(key==='day'?'dates':'list').onclick=e=>{let v=e.target.closest('button')?.dataset[key];if(!v)return;if(key==='day')day=v===day?'':v;else via=v===via?'':v;show();$('choice').scrollIntoView({block:'start'})};
-function reset(){day=via=$('origin').value='';mode=0;$('petFilter').checked=$('single').checked=$('protectedOnly').checked=false;$('rule').value='same';$('weight').value='23'}
-$('reset').onclick=()=>{reset();show()};
+function reset(){if(!$('pet').value)$('pet').value='0';day=via=$('origin').value='';mode=0;$('petFilter').checked=$('single').checked=$('protectedOnly').checked=false;$('rule').value='same';$('weight').value='23'}
+function clearFilters(){reset();show();$('compare').scrollIntoView()}
+$('clearFilters').onclick=$('reset').onclick=clearFilters;
+$('lowest').onclick=()=>{mode=1;show();$('dates').scrollIntoView()};
 $('prev').onclick=()=>{position--;detail()};$('next').onclick=()=>{position++;detail()};
 document.querySelectorAll('.controls input,.controls select').forEach(i=>i.onchange=()=>show());
 document.querySelectorAll('.budget input').forEach(i=>i.oninput=budget);
 document.addEventListener('bagchange',budget);
-$('petFilter').addEventListener('change',()=>{if($('petFilter').checked&&$('pet').value==='0')$('pet').value='';budget()});
+$('petFilter').addEventListener('change',()=>{if($('petFilter').checked&&$('pet').value==='0')$('pet').value='';else if(!$('petFilter').checked&&!$('pet').value)$('pet').value='0';budget()});
 document.querySelector('[href="#animals"]').onclick=e=>{e.preventDefault();if($('animals')){$('animals').open=true;$('animals').scrollIntoView()}else $('choice').scrollIntoView()};
 
 function tutuLink(day,label){
@@ -117,6 +129,7 @@ function matched(idx){
 const quoteDay=q=>q[2][0][2].slice(0,10);
 const liveDays=[...new Set(quotes.map(quoteDay))].sort();
 function liveSearch(d){
+ contact(d);
  const offers=quotes.filter(q=>quoteDay(q)===d);
  $('liveDays').innerHTML=liveDays.map(k=>{
   const price=quotes.find(q=>quoteDay(q)===k)[0];
@@ -125,15 +138,21 @@ function liveSearch(d){
  $('liveQuotes').innerHTML='<div class="tools"><b>Вылет '+date(d)+'.2027 · '+offers.length+' предложени'+(offers.length<5?'я':'й')+'</b>'+tutuLink(d,'Проверить на Туту ↗')+'</div>'+offers.map(([price,bag,legs,idx,operators,time,gaps],i)=>{
   const stops=gaps.map(minutes=>({minutes})),places=legs.slice(1).map(l=>airportInfo(l[0]).city);
   const same=idx>=0?'В архиве Яндекса те же рейсы стоили '+rub(all[idx].base)+'. Условия тарифов могут различаться.':'В архивной выборке с багажом точного совпадения нет.';
-  return '<details class="offer"><summary><span>'+places.join(' → ')+'<small>'+airportInfo(legs[0][0]).name+' · '+duration(time)+' · '+bag+' кг на взрослого</small></span><b>'+rub(price)+'</b></summary><div class="inside"><p>'+same+'</p><p>Время местное. Уточните багаж по каждому участку, нормы для детей и условия перевозки животных у фактических перевозчиков.</p>'+petDetails(operators)+legs.map((_,j)=>legHTML({legs,stops,operators},j,true)).join('')+tutuLink(d,'Найти билеты на Туту')+(idx>=0?' <button data-archive="'+idx+'">Изучить тариф Яндекса ↓</button>':'')+'</div></details>';
+  return '<details class="offer" data-offer="'+quotes.indexOf(offers[i])+'"><summary><span>'+places.join(' → ')+'<small>'+airportInfo(legs[0][0]).name+' · '+duration(time)+' · '+bag+' кг на взрослого</small></span><b>'+rub(price)+'</b></summary><div class="inside"><p>'+same+'</p><p>Время местное. Уточните багаж по каждому участку, нормы для детей и условия перевозки животных у фактических перевозчиков.</p>'+petDetails(operators)+legs.map((_,j)=>legHTML({legs,stops,operators},j,true)).join('')+tutuLink(d,'Найти билеты на Туту')+' <a href="#liveDays">К датам Туту</a>'+(idx>=0?' <button data-archive="'+idx+'">Изучить тариф Яндекса ↓</button>':'')+'</div></details>';
  }).join('');
 }
-$('liveDays').onclick=e=>{const d=e.target.closest('button')?.dataset.date;if(d)liveSearch(d)};
+$('liveDays').onclick=e=>{const d=e.target.closest('button')?.dataset.date;if(d){liveSearch(d);if(matchMedia('(max-width:760px)').matches)$('liveQuotes').scrollIntoView()}};
 $('liveQuotes').onclick=e=>{
+ const offer=e.target.closest('.offer');
+ if(offer){
+  const q=quotes[offer.dataset.offer];
+  contact(quoteDay(q),q[2])
+ }
  const idx=e.target.dataset.archive;
  if(!idx)return;
  reset();day=all[idx].day;$('rule').value='manual';show(+idx);$('choice').scrollIntoView()
 };
 $('sourceNote').textContent='★ Минимум среди '+quotes.length+' предложений в просмотренных карточках. Для '+quotes.filter(q=>q[3]>=0).length+' предложений совпали все рейсы и время с архивом Яндекса. Нажмите на маршрут для сравнения.';
-liveSearch(quoteDay(quotes[0]));
 show();
+liveSearch(quoteDay(quotes[0]));
+contact();

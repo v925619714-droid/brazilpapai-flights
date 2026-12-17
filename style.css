@@ -55,3 +55,10 @@ main section{padding:38px 0 20px}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding:26px 0;gap:22px}.hero svg{max-height:245px}nav b{font-size:16px}nav i{width:24px;height:24px}.order{font-size:13px;padding:7px}.hero p{margin:15px 0}.hero small{font-size:11px}.hero .cta{font-size:15px;padding:12px}.sub{font-size:14px}#liveDays{grid-template-columns:repeat(3,1fr);gap:5px}#liveDays button{padding:9px;font-size:13px}#liveDays b{font-size:15px}.offer>summary{display:grid;grid-template-columns:1fr auto;font-size:16px;padding:13px;gap:5px}.offer>summary:after{grid-column:2;grid-row:1/3}.offer small{font-size:13px}.inside{padding:0 10px 14px}.controls label{min-width:0}.tools{gap:7px}#accuracy{padding:15px}}
 @media(max-width:360px){#liveDays{grid-template-columns:repeat(2,1fr)}nav i{display:none}.order{font-size:12px}h1{font-size:46px}}
 .pets{padding:14px;background:#e6f4eb;border-radius:12px;margin:12px 0}.inside a{color:#006651}.inside{overflow-wrap:anywhere}
+#choice{scroll-margin-top:100px}#liveQuotes,#liveDays{scroll-margin-top:18px}
+#dates{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));margin-top:12px}
+#dates button{min-width:0;padding:12px 0;font-size:13px}
+.rail #clearFilters{margin:0}.inside>a,.bp-refs a,.checks a,.rail a{display:inline-flex;align-items:center;min-height:44px;margin-right:10px}
+@media(max-width:1160px){#dates{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:630px){#dates{grid-template-columns:repeat(3,minmax(0,1fr))}.inside button{margin:8px 0}.rail{gap:7px}.rail a{margin-right:5px}}
+@media(max-width:375px){#dates{grid-template-columns:repeat(2,minmax(0,1fr))}}
