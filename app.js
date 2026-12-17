@@ -67,9 +67,11 @@ function legHTML(r,i,live=false){
 }
 function contact(d,legs,weight){
  const parts=['#БразилПапай Хочу бесплатный разбор маршрута Москва → Флорианополис'];
+ if(legs===best.legs)parts.push('Касабланка · 28 часов, четыре чемодана по 23 кг, собака 13 кг');
  if(d)parts.push('Вылет '+date(d)+'.2027');
  if(legs)parts.push('Рейсы '+legs.map(l=>l[4]).join(' / '));
- parts.push('Возраст детей — ', 'Багаж — '+(weight?weight+' кг':''),'Питомец — ','Бюджет — ');
+ if(legs===best.legs)parts.push('Возраст детей — 4 и 5 лет','Бюджет — ');
+ else parts.push('Возраст детей — ', 'Багаж — '+(weight?weight+' кг':''),'Питомец — ','Бюджет — ');
  $('contact').href='https://t.me/volbir_ai?text='+encodeURIComponent(parts.join('\n'));
 }
 function detail(){
@@ -157,7 +159,43 @@ function connections(legs,wait){
 const cities=legs=>legs.slice(1).map(l=>airportInfo(l[0]).city).join(' → ');
 const flag=k=>String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)));
 const fresh=quotes.map(([price,bag,legs,idx,operators,time,wait])=>({price,bag,legs,idx,operators,time,stops:connections(legs,wait),day:legs[0][2].slice(0,10)}));
-const best=fresh.filter(r=>r.idx>=0&&!all[r.idx].self&&Number(r.bag.split('×').at(-1))>=23&&r.stops.every(s=>!s.change&&s.minutes>=150)).sort((a,b)=>a.price-b.price||a.time-b.time)[0];
+const best={day:'2027-02-24',legs:[
+ ['SVO','CMN','2027-02-24T08:20','2027-02-24T11:35','AT 221'],
+ ['CMN','GRU','2027-02-25T15:35','2027-02-25T22:25','AT 215'],
+ ['GRU','FLN','2027-02-26T16:40','2027-02-26T17:55','LA 3180']
+],operators:['Royal Air Maroc','Royal Air Maroc','LATAM Airlines'],allowance:['1 × 23 кг на взрослого','2 × 23 кг на взрослого','без багажа']};
+best.stops=connections(best.legs,[1680,1095]);
+const costs=[89117,332658,25304],tickets=costs.reduce((sum,n)=>sum+n,0);
+const itinerary=[['Moskva/Kasablanka','491','265'],['Kasablanka/San-paulu','265','397'],['San-paulu/Florianopolis','397','1863']];
+const familyInputs=[
+ ['Собака до Касабланки, €',60],['Собака до Сан-Паулу, €',180],['Собака до Флорианополиса, R$',600],
+ ['Чемодан на LATAM, минимум в R$',100],['Чемодан на LATAM, максимум в R$',200],['Доплата за детский багаж на первых рейсах, ₽',0],
+ ['Novotel за номер, €',72.13],['Собака в Novotel, MAD',400],['Pullman за два номера, €',380.20],['Собака в Pullman, R$',150],['Прочие расходы и налоги, ₽',0]
+];
+function totalFamily(){
+ const fields=[...$('inputs').querySelectorAll('input')];
+ const [a,b,c,low,high,kids,room,pet,second,dog,extra]=fields.map(i=>i.valueAsNumber);
+ if(fields.some(i=>!i.validity.valid)||low>high){
+  $('bill').textContent='Заполните все суммы. Максимум за чемодан должен быть не меньше минимума.';
+  $('headline').textContent='Проверьте расчёт';return
+ }
+ const eur=89.8602,brl=14.4687,pets=(a+b)*eur+c*brl,cmn=room*eur+pet*9,gru=second*eur+dog*brl;
+ const money=n=>rub(Math.round(n));
+ const range=n=>low===high?money(n+4*low*brl):money(n+4*low*brl)+' — '+money(n+4*high*brl);
+ const air=tickets+pets+kids,final=range(air+cmn+gru+extra);
+ $('bill').innerHTML=[['Билеты · три перелёта',money(tickets)],['Четыре чемодана · доплаты',range(kids)],['Собака · три рейса',money(pets)],['Перелёты с багажом и собакой',range(air)],['Касабланка · номер и собака',money(cmn)],['Гуарульос · два номера и собака',money(gru)],['Прочие расходы по вашей оценке',money(extra)],['Всего по оценке',final]].map(([label,value])=>'<div class="line"><span>'+label+'</span><b>'+value+'</b></div>').join('');
+ $('headline').textContent=final;
+}
+function familyGuide(){
+ $('inputs').innerHTML=familyInputs.map(([label,val])=>'<label>'+label+'<input type="number" step="0.01" min="0" required value="'+val+'"></label>').join('');
+ $('inputs').oninput=totalFamily;
+ $('defaults').onclick=familyGuide;
+ totalFamily();
+ $('familyFares').innerHTML=itinerary.map(([path,a,z],i)=>{
+  const l=best.legs[i],d=date(l[2]);
+  return '<div class="line"><span>'+d+' · '+l[4]+' · '+(i===2?'LATAM':'Classic')+'<small>'+best.allowance[i]+'</small></span><b>'+rub(costs[i])+'</b><a href="https://avia.tutu.ru/f/'+path+'/?class=Y&travelers=2.4-5&route%5B0%5D='+a+'-'+d.replace('.','')+'2027-'+z+'" target="_blank" rel="noopener">Проверить ↗</a></div>';
+ }).join('');
+}
 const bagLabel=([n,w])=>n===0?'без багажа':n&&w?n+' × '+w+' кг':'уточнить вес';
 const alphabetical=Object.keys(countries).sort((a,b)=>countries[a].localeCompare(countries[b],'ru'));
 for(const k of alphabetical)for(const id of ['through','findCountry'])$(id).add(new Option(countries[k],k));
@@ -211,9 +249,12 @@ $('minima').onclick=e=>{
  if(k)openRoute(minima.find(x=>x[0]===k)[1],'Пересадка · '+countries[k]);
 };
 function renderBest(){
- const r=best;
- $('pick').innerHTML='<small>МОЙ ВЫБОР ДЛЯ СЕМЬИ &nbsp; / &nbsp; '+date(r.day)+'.2027</small><h2>Через '+airportInfo(r.legs[0][1]).country.replace('Эфиопия','Эфиопию')+'</h2><b>'+cities(r.legs)+'</b><div class="amount">'+rub(r.price)+' <span>за четверых</span></div><p>'+duration(r.time)+' в пути · без смены аэропорта<br>Пересадки '+r.stops.map(s=>duration(s.minutes)).join(' и ')+'<br>Багаж на взрослого · '+r.bag+' кг</p><button class="cta" id="seeBest">Рейсы и пересадки →</button><details><summary>Почему я выбрал этот вариант?</summary>Среди совпавших по времени и рейсам предложений двух сервисов я выбрал самый дешёвый на Туту без смены аэропорта и отметки о самостоятельной пересадке в архиве. Оставил минимум 2 ч 30 мин на пересадку и от 23 кг багажа на взрослого по карточке Туту. Детские нормы и единый билет уточните до оплаты.</details><div class="stamp">Туту · цена на 17 декабря 2026</div>';
- $('seeBest').onclick=()=>openRoute(best,'Мой выбор · '+date(best.day));
+ familyGuide();
+ $('seeBest').onclick=()=>{
+  contact(best.day,best.legs,23);
+  openSheet('24–26 февраля · три отдельных билета',best.legs.map((_,i)=>'<h3>'+rub(costs[i])+'</h3>'+legHTML(best,i,true)).join('')+'<p>Для собаки нужен отдельный запрос на каждый рейс. Стоимость перевозки в эти суммы не входит.</p><a id="billLink" href="#costs">Расходы с багажом и собакой</a>');
+  $('billLink').onclick=()=>$('sheet').close()
+ };
  const lowest=minima[0][1];
  $('bargain').innerHTML='<small>МИНИМУМ ПО СТРАНАМ ↗</small><b>'+rub(lowest.price)+' · '+lowest.stops.length+' пересадки</b>Самостоятельная стыковка · '+duration(lowest.time)+' в пути';
  const [k,v]=Object.entries(stays).sort((a,b)=>a[1][0].price-b[1][0].price)[0];
