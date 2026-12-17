@@ -1,1 +1,28 @@
 *{box-sizing:border-box}body{margin:0;color:#103e39;background:#fafbf7;font:17px/1.53 system-ui,sans-serif}header,footer{background:#053d38;color:white}section,nav{width:min(1140px,91%);margin:auto}nav,.row,label,#tabs,#dates{display:flex;align-items:center;justify-content:space-between;gap:8px}nav{padding:21px 0;border-bottom:1px solid #ffffff36}nav b{font-size:21px}a{color:inherit;text-underline-offset:4px}small,em{color:#ffe079;font-style:normal}small{font-size:14px;letter-spacing:1px;font-weight:700}section{padding:46px 0}.hero,.grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%}.hero{padding:65px 0}.hero p,footer p{color:#d4ede3;margin:24px 0;max-width:660px}h1,h2,h3{line-height:1.06;letter-spacing:-.04em;margin:15px 0}h1{font-size:clamp(43px,5vw,71px)}h2{font-size:clamp(32px,4vw,47px)}h3{font-size:24px}button,.cta,input{font:inherit;padding:12px 17px;border-radius:12px;border:1px solid #cddbd6;background:white;color:#113e38}button,.cta,summary{cursor:pointer}.cta{display:inline-block;background:#ffe079;font-weight:700;text-decoration:none;margin:5px 0;border:0}.second{background:white}button:hover,.cta:hover{box-shadow:0 0 0 3px #23b694}button[aria-pressed=true]{background:#075c50;color:white}svg{display:block;width:100%}.atlas{background:radial-gradient(ellipse,#156359,transparent 71%)}#caption{text-align:center;color:#ffe079;font-weight:650}main small{color:#047462}main p{max-width:810px;color:#46625b}#tabs{justify-content:start;flex-wrap:wrap;margin-top:24px}#method{font-size:15px}.grid{align-items:stretch;grid-template-columns:1.3fr 1fr;gap:20px}article,.budget{background:white;border:1px solid #d5e0dc;padding:24px;border-radius:19px}.budget{background:#e5f3ed}input{width:120px;margin:4px 0}hr{border:0;border-top:1px solid #bbd5cd}.price{font-size:30px;font-weight:750}.leg{margin:12px 0;padding-left:14px;border-left:3px solid #e8ba34;font-size:15px}#dates{overflow:auto;padding:5px 3px 14px}#dates button{flex:1;min-width:98px;font-size:14px;padding:12px 4px}#dates b{display:block;margin-top:6px}#list{margin-top:20px}.row{display:grid;grid-template-columns:1fr 1.4fr 1fr;width:100%;margin:5px 0;text-align:left}.row b:last-child{text-align:right}summary{font-weight:bold}footer h2{max-width:730px}#choice a{display:inline-block;margin:8px 12px 6px 0}#choice p{font-size:15px}.row:disabled{opacity:.7;cursor:default}#choice{scroll-margin:20px}footer{margin-top:30px}@media(max-width:760px){.hero,.grid{grid-template-columns:1fr;gap:18px}.hero,section{padding:32px 0}nav,button,nav b{font-size:15px}.row{grid-template-columns:1fr 1fr;font-size:15px}.row span{grid-row:2;grid-column:span 2}.price{font-size:26px}article,.budget{padding:17px}#tabs button{padding:10px}#caption{font-size:14px}}
+.controls,.rail,.tools,#pager,.flightline{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.controls{margin:23px 0;padding:20px;background:#e6f1ec;border-radius:16px;justify-content:space-between}
+.controls label{justify-content:flex-start;font-weight:600;font-size:15px;flex-wrap:wrap}
+input[type=checkbox]{width:19px;height:19px;accent-color:#076456}
+select{max-width:100%;padding:11px 9px;border:1px solid #a9beb6;background:white;color:#0a4b41;border-radius:9px;font:inherit}
+.rail{margin:20px 0;font-size:15px}.rail button{margin-left:auto;font-size:15px}
+.tools,.flightline{justify-content:space-between}.tools{margin:28px 0 10px;font-weight:650}
+#pager[hidden]{display:none}#pager button{padding:1px 14px;font-size:24px}button:disabled{opacity:.5;cursor:default}
+.itinerary{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.flight{border:1px solid #d5e0dc;border-radius:16px;overflow:hidden}
+.flightline{padding:12px 18px;font-size:15px;background:#e0f2e9;gap:5px}
+.flightline span{font-size:14px;font-weight:600}.flight p{padding:0 15px}
+.point{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:17px}
+.point+.point{border-top:1px dashed #c9d6d1}
+time{font-size:21px;font-weight:750;line-height:1.28;font-variant-numeric:tabular-nums}
+time span{display:block;color:#507669;font-weight:500;font-size:15px}
+.bp-place strong{font-size:18px}.bp-place summary{color:#006651;margin-top:5px}
+.stop,.attention{background:#edf4ef;border-radius:10px;padding:13px 15px;margin:12px 0;font-size:15px}
+.attention,#choice .attention{background:#fff2cf;color:#64420b}
+#luggage{padding:20px;background:white;border-radius:18px;border:1px solid #d5e0dc;margin-bottom:16px;font-size:16px}
+#luggage h3,.budget h3{margin-top:5px}#luggage summary{padding:14px 0;color:#006658;border-top:1px solid #d5e0dc}
+#luggage input{min-width:0;width:105px}#luggage a,.checks a{color:#006658}
+#luggage p{overflow-wrap:anywhere}#luggage details p{padding-bottom:14px;border-bottom:1px solid #dfebe5}
+#animals{scroll-margin:20px}.checks{margin-top:14px;font-size:15px}
+#accuracy{background:#fff;border:1px solid #d5e0dc;border-radius:18px;padding:20px;margin-top:18px}.scroll{overflow:auto}table{width:100%;text-align:left;border-collapse:collapse;font-size:15px}td,th{padding:9px;border-bottom:1px solid #d5e0dc}
+#dates{scroll-margin:140px}#dates button{min-width:112px}
+@media(max-width:850px){.itinerary{grid-template-columns:100%}.controls label{width:100%}.rail button{margin:0}.tools{font-size:15px}.point{grid-template-columns:56px 1fr;gap:9px;padding:12px}time{font-size:17px}.bp-place strong{font-size:16px}.flightline{padding:12px}.controls{padding:14px}.controls select{font-size:14px;width:100%}#luggage,.budget{padding:15px}.budget input{width:95px}}
