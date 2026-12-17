@@ -162,28 +162,28 @@ const fresh=quotes.map(([price,bag,legs,idx,operators,time,wait])=>({price,bag,l
 const best={day:'2027-02-24',legs:[
  ['SVO','CMN','2027-02-24T08:20','2027-02-24T11:35','AT 221'],
  ['CMN','GRU','2027-02-25T15:35','2027-02-25T22:25','AT 215'],
- ['GRU','FLN','2027-02-26T16:40','2027-02-26T17:55','LA 3180']
+ ['GRU','FLN','2027-02-26T06:35','2027-02-26T07:55','LA 3300']
 ],operators:['Royal Air Maroc','Royal Air Maroc','LATAM Airlines'],allowance:['1 × 23 кг на взрослого','2 × 23 кг на взрослого','без багажа']};
-best.stops=connections(best.legs,[1680,1095]);
+best.stops=connections(best.legs,[1680,490]);
 const costs=[89117,332658,25304],tickets=costs.reduce((sum,n)=>sum+n,0);
 const itinerary=[['Moskva/Kasablanka','491','265'],['Kasablanka/San-paulu','265','397'],['San-paulu/Florianopolis','397','1863']];
 const familyInputs=[
  ['Собака до Касабланки, €',60],['Собака до Сан-Паулу, €',180],['Собака до Флорианополиса, R$',600],
  ['Чемодан на LATAM, минимум в R$',100],['Чемодан на LATAM, максимум в R$',200],['Доплата за детский багаж на первых рейсах, ₽',0],
- ['Novotel за номер, €',72.13],['Собака в Novotel, MAD',400],['Pullman за два номера, €',380.20],['Собака в Pullman, R$',150],['Прочие расходы и налоги, ₽',0]
+ ['Novotel за номер, €',72.13],['Собака в Novotel, MAD',400],['Прочие расходы и налоги, ₽',0]
 ];
 function totalFamily(){
  const fields=[...$('inputs').querySelectorAll('input')];
- const [a,b,c,low,high,kids,room,pet,second,dog,extra]=fields.map(i=>i.valueAsNumber);
+ const [a,b,c,low,high,kids,room,pet,extra]=fields.map(i=>i.valueAsNumber);
  if(fields.some(i=>!i.validity.valid)||low>high){
   $('bill').textContent='Заполните все суммы. Максимум за чемодан должен быть не меньше минимума.';
   $('headline').textContent='Проверьте расчёт';return
  }
- const eur=89.8602,brl=14.4687,pets=(a+b)*eur+c*brl,cmn=room*eur+pet*9,gru=second*eur+dog*brl;
+ const eur=89.8602,brl=14.4687,pets=(a+b)*eur+c*brl,cmn=room*eur+pet*9;
  const money=n=>rub(Math.round(n));
  const range=n=>low===high?money(n+4*low*brl):money(n+4*low*brl)+' — '+money(n+4*high*brl);
- const air=tickets+pets+kids,final=range(air+cmn+gru+extra);
- $('bill').innerHTML=[['Билеты · три перелёта',money(tickets)],['Четыре чемодана · доплаты',range(kids)],['Собака · три рейса',money(pets)],['Перелёты с багажом и собакой',range(air)],['Касабланка · номер и собака',money(cmn)],['Гуарульос · два номера и собака',money(gru)],['Прочие расходы по вашей оценке',money(extra)],['Всего по оценке',final]].map(([label,value])=>'<div class="line"><span>'+label+'</span><b>'+value+'</b></div>').join('');
+ const air=tickets+pets+kids,final=range(air+cmn+extra);
+ $('bill').innerHTML=[['Билеты · три перелёта',money(tickets)],['Четыре чемодана · доплаты',range(kids)],['Собака · три рейса',money(pets)],['Перелёты с багажом и собакой',range(air)],['Касабланка · номер и собака',money(cmn)],['Прочие расходы по вашей оценке',money(extra)],['Всего по оценке',final]].map(([label,value])=>'<div class="line"><span>'+label+'</span><b>'+value+'</b></div>').join('');
  $('headline').textContent=final;
 }
 function familyGuide(){
