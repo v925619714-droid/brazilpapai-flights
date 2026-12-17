@@ -163,37 +163,45 @@ const best={day:'2027-02-24',legs:[
  ['SVO','CMN','2027-02-24T08:20','2027-02-24T11:35','AT 221'],
  ['CMN','GRU','2027-02-25T15:35','2027-02-25T22:25','AT 215'],
  ['GRU','FLN','2027-02-26T06:35','2027-02-26T07:55','LA 3300']
-],operators:['Royal Air Maroc','Royal Air Maroc','LATAM Airlines'],allowance:['1 × 23 кг на взрослого','2 × 23 кг на взрослого','без багажа']};
+],operators:['Royal Air Maroc','Royal Air Maroc','LATAM Airlines'],allowance:['1 × 23 кг на взрослого','2 × 23 кг на взрослого','Full · 1 × 23 кг на пассажира']};
 best.stops=connections(best.legs,[1680,490]);
-const costs=[89117,332658,25304],tickets=costs.reduce((sum,n)=>sum+n,0);
+const costs=[89117,332658],tickets=costs.reduce((sum,n)=>sum+n,0);
 const itinerary=[['Moskva/Kasablanka','491','265'],['Kasablanka/San-paulu','265','397'],['San-paulu/Florianopolis','397','1863']];
 const familyInputs=[
  ['Собака до Касабланки, €',60],['Собака до Сан-Паулу, €',180],['Собака до Флорианополиса, R$',600],
- ['Чемодан на LATAM, минимум в R$',100],['Чемодан на LATAM, максимум в R$',200],['Доплата за детский багаж на первых рейсах, ₽',0],
+ ['Доплата за детский багаж на первых рейсах, ₽',0],
  ['Novotel за номер, €',72.13],['Собака в Novotel, MAD',400],['Прочие расходы и налоги, ₽',0]
 ];
 function totalFamily(){
  const fields=[...$('inputs').querySelectorAll('input')];
- const [a,b,c,low,high,kids,room,pet,extra]=fields.map(i=>i.valueAsNumber);
- if(fields.some(i=>!i.validity.valid)||low>high){
-  $('bill').textContent='Заполните все суммы. Максимум за чемодан должен быть не меньше минимума.';
+ const [a,b,c,kids,room,pet,extra]=fields.map(i=>i.valueAsNumber);
+ if(fields.some(i=>!i.validity.valid)||!$('fullPrice').validity.valid){
+  $('bill').textContent='Проверьте суммы. Цену Full можно оставить пустой или указать больше нуля.';
   $('headline').textContent='Проверьте расчёт';return
  }
  const eur=89.8602,brl=14.4687,pets=(a+b)*eur+c*brl,cmn=room*eur+pet*9;
  const money=n=>rub(Math.round(n));
- const range=n=>low===high?money(n+4*low*brl):money(n+4*low*brl)+' — '+money(n+4*high*brl);
- const air=tickets+pets+kids,final=range(air+cmn+extra);
- $('bill').innerHTML=[['Билеты · три перелёта',money(tickets)],['Четыре чемодана · доплаты',range(kids)],['Собака · три рейса',money(pets)],['Перелёты с багажом и собакой',range(air)],['Касабланка · номер и собака',money(cmn)],['Прочие расходы по вашей оценке',money(extra)],['Всего по оценке',final]].map(([label,value])=>'<div class="line"><span>'+label+'</span><b>'+value+'</b></div>').join('');
+ const full=$('fullPrice').valueAsNumber;
+ const withFull=n=>Number.isFinite(full)?money(n+full):money(n)+' + Full';
+ const air=tickets+pets+kids,final=withFull(air+cmn+extra);
+ $('bill').innerHTML=[['Royal Air Maroc · два рейса',money(tickets)],['LATAM Full · 4 × 23 кг включены',fullLabel()],['Доплата за багаж детей на Royal Air Maroc',money(kids)],['Собака · три рейса',money(pets)],['Перелёты с багажом и собакой',withFull(air)],['Касабланка · номер и собака',money(cmn)],['Прочие расходы по вашей оценке',money(extra)],['Всего по оценке',final]].map(([label,value])=>'<div class="line"><span>'+label+'</span><b>'+value+'</b></div>').join('');
  $('headline').textContent=final;
 }
+function fullLabel(){
+ const input=$('fullPrice');
+ return input.value && input.validity.valid ? rub(Math.round(input.valueAsNumber))+' по вашему вводу' : 'Цена не подтверждена';
+}
 function familyGuide(){
+ $('fullPrice').value='';
+ $('fullPrice').oninput=totalFamily;
  $('inputs').innerHTML=familyInputs.map(([label,val])=>'<label>'+label+'<input type="number" step="0.01" min="0" required value="'+val+'"></label>').join('');
  $('inputs').oninput=totalFamily;
  $('defaults').onclick=familyGuide;
  totalFamily();
  $('familyFares').innerHTML=itinerary.map(([path,a,z],i)=>{
   const l=best.legs[i],d=date(l[2]);
-  return '<div class="line"><span>'+d+' · '+l[4]+' · '+(i===2?'LATAM':'Classic')+'<small>'+best.allowance[i]+'</small></span><b>'+rub(costs[i])+'</b><a href="https://avia.tutu.ru/f/'+path+'/?class=Y&travelers=2.4-5&route%5B0%5D='+a+'-'+d.replace('.','')+'2027-'+z+'" target="_blank" rel="noopener">Проверить ↗</a></div>';
+  if(i===2)return '<div class="line"><span>26.02 · LA 3300 · Full<small>'+best.allowance[i]+'</small></span><a href="#costs">К расчёту ↑</a></div>';
+  return '<div class="line"><span>'+d+' · '+l[4]+' · Classic' +'<small>'+best.allowance[i]+'</small></span><b>'+rub(costs[i])+'</b><a href="https://avia.tutu.ru/f/'+path+'/?class=Y&travelers=2.4-5&route%5B0%5D='+a+'-'+d.replace('.','')+'2027-'+z+'" target="_blank" rel="noopener">Проверить ↗</a></div>';
  }).join('');
 }
 const bagLabel=([n,w])=>n===0?'без багажа':n&&w?n+' × '+w+' кг':'уточнить вес';
@@ -252,7 +260,7 @@ function renderBest(){
  familyGuide();
  $('seeBest').onclick=()=>{
   contact(best.day,best.legs,23);
-  openSheet('24–26 февраля · три отдельных билета',best.legs.map((_,i)=>'<h3>'+rub(costs[i])+'</h3>'+legHTML(best,i,true)).join('')+'<p>Для собаки нужен отдельный запрос на каждый рейс. Стоимость перевозки в эти суммы не входит.</p><a id="billLink" href="#costs">Расходы с багажом и собакой</a>');
+  openSheet('24–26 февраля · три отдельных билета',best.legs.map((_,i)=>'<h3>'+(i===2?'Full · '+fullLabel():rub(costs[i]))+'</h3>'+legHTML(best,i,true)).join('')+'<p>Для собаки нужен отдельный запрос на каждый рейс. Стоимость перевозки в эти суммы не входит.</p><a id="billLink" href="#costs">Расходы с багажом и собакой</a>');
   $('billLink').onclick=()=>$('sheet').close()
  };
  const lowest=minima[0][1];
