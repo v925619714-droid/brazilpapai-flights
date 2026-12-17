@@ -158,3 +158,43 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:480px){#headline.partial:after{font-size:12px;margin-left:7px;padding:5px}}
 @media(max-width:400px){#headline.partial:after{display:block;width:fit-content;margin:4px 0}}
 #other,#advanced,#accuracy,#fresh,#dates,#liveDays,#choice{scroll-margin-top:84px}
+
+/* Справка по разделам */
+.explained{position:relative}
+.explained>.question{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:34px;height:34px;margin:0;padding:0;border-radius:50%;border:1px solid #93b9ae;background:white;color:#056658;font:bold 18px/1 system-ui;z-index:1}
+.question:focus-visible,.question:hover{background:#086a59;color:white;outline:3px solid #91d7c6}
+.explained>h2,.explained>h3:first-of-type,.explained>small:first-of-type,.inside.explained>.pets>summary{padding-right:44px}
+#pick>.question,.inside>.question{top:0;right:0}
+.dogNote{padding-right:58px;min-height:54px}
+.dogNote>.question{top:10px}
+.guide.explained[open]>summary{padding-right:45px}
+.guide.explained[open]>summary:after{margin-left:auto}
+.guide.explained>summary span{display:none}
+#help{width:min(560px,94%);max-height:85dvh;font-size:16px}
+#helpText{padding:18px 22px;overflow-wrap:anywhere}
+#helpText>:first-child{margin-top:0}
+#helpText summary,#helpText a{color:#006651;font-weight:600}
+#helpText details{padding:10px 0;border-top:1px solid #cfe2dc}
+#helpText .petgrid{grid-template-columns:1fr}
+#help .bar button{font-size:26px;padding:0;width:42px;height:42px;flex-shrink:0}
+#helpText .hint{font-size:inherit;color:inherit}
+#advanced{margin-bottom:20px}
+#fresh>.question,#compare>.question,#calendar>.question,#apply section>.question{right:0;top:18px}
+#sheetContent>.question{top:14px}
+#luggage .question{right:0;top:0}
+#choice>.question{top:8px;right:8px}
+#choice>small,.estimate>small,#pick>small{display:block}
+#helpText h4{margin-bottom:4px}
+#helpText p{margin:8px 0 16px}
+@media(max-width:600px){
+.explained>.question{width:36px;height:36px}
+#pick>small,.estimate>small{font-size:11px}
+#pick h2{padding-right:0;margin-top:12px}
+#pick>.question{top:-3px}
+#helpText{padding:14px}
+#sheetContent>h3:first-of-type{font-size:20px}
+.guide.explained[open]>summary{min-height:60px}
+}
+.guide.explained>summary:after{margin-left:auto}
+#helpText>div+div{margin-top:12px}
+#helpText .planNotes h4{margin-top:18px}
