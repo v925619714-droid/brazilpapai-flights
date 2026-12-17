@@ -55,7 +55,7 @@ const fareText=r=>rub(r.price)+(r.plus?' +':'');
 function legHTML(r,i,live=false){
  const [a,b,x,y,no]=r.legs[i],s=r.stops[i],operating=live?r.operators[i]:audit[r.idx][2][i];
  const stamp=(code,t)=>'<div class="point"><time>'+t.slice(11)+'<span>'+date(t)+'</span></time>'+airportHTML(code)+'</div>';
- const route='<div class="flight"><div class="flightline"><b>'+no+' · '+flightCarrier(no.split(' ')[0])+'</b><span>Багаж · '+(r.allowance?r.allowance[i]:live?'уточнить по участку':bagLeg(r.idx,i))+'</span></div>'+(operating?'<p>Выполняет '+operating+'</p>':'')+stamp(a,x)+stamp(b,y)+'</div>';
+ const route='<div class="flight"><div class="flightline"><b>'+no+' · '+flightCarrier(no.split(' ')[0])+'</b><span>Багаж · '+(r.allowance?r.allowance[i]:live?'уточнить по участку':bagLeg(r.idx,i))+'</span></div>'+(operating&&operating!==flightCarrier(no.split(' ')[0])?'<p>Выполняет '+operating+'</p>':'')+stamp(a,x)+stamp(b,y)+'</div>';
  if(!s)return route;
  const next=r.legs[i+1][0];
  let warnings=[];
@@ -98,7 +98,7 @@ function detail(){
 }
 function show(idx){
  document.querySelectorAll('#tabs button').forEach((b,i)=>b.setAttribute('aria-pressed',mode===i));
- $('method').textContent=['Сначала варианты в пределах 12 часов от самого быстрого. Среди них я предпочитаю один аэропорт на пересадке, меньше рейсов и затем меньшую цену.','От меньшей цены билетов к большей, даже если дорога займёт несколько дней.',][mode]+($('rule').value==='manual'?' Сравнение по цене билетов до индивидуальных доплат.':'');
+ $('method').textContent=['В пределах 12 часов от самого быстрого выбираю без смены аэропорта, затем по числу рейсов и цене.','Сначала самые дешёвые билеты.',][mode]+($('rule').value==='manual'?' Без доплат.':'');
  if($('petFilter').checked)$('method').textContent+=' Скрыты Wizz Air, easyJet, Emirates и Qatar Airways. У остальных перевозчиков проверьте ограничения и наличие мест для питомца.';
  prepare();ordered=rank(day,via);position=Math.max(0,ordered.findIndex(r=>r.idx===idx));detail();
  $('calendarMode').textContent='Режим «'+$('tabs').children[mode].textContent+'». Для каждой даты показана цена первого подходящего маршрута в этом режиме.';
@@ -156,7 +156,10 @@ $('sourceNote').textContent='★ Минимум среди '+quotes.length+' п�
 function connections(legs,wait){
  return wait.map((minutes,i)=>({minutes,code:geo[legs[i][1]][2],change:legs[i][1]!==legs[i+1][0]}));
 }
-const cities=legs=>legs.slice(1).map(l=>airportInfo(l[0]).city).join(' → ');
+const cities=(legs,k)=>legs.slice(0,-1).map(([,code])=>{
+ const city=airportInfo(code).city;
+ return geo[code][2]===k?'<mark>'+city+'</mark>':city
+}).join(' → ');
 const flag=k=>String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0)));
 const fresh=quotes.map(([price,bag,legs,idx,operators,time,wait])=>({price,bag,legs,idx,operators,time,stops:connections(legs,wait),day:legs[0][2].slice(0,10)}));
 const best={day:'2027-02-24',legs:[
@@ -177,15 +180,17 @@ function totalFamily(){
  const [a,b,c,kids,room,pet,extra]=fields.map(i=>i.valueAsNumber);
  if(fields.some(i=>!i.validity.valid)||!$('fullPrice').validity.valid){
   $('bill').textContent='Проверьте суммы. Цену Full можно оставить пустой или указать больше нуля.';
-  $('headline').textContent='Проверьте расчёт';return
+  $('headline').classList.remove('partial');$('headline').textContent='Проверьте расчёт';$('coverage').textContent='';return
  }
  const eur=89.8602,brl=14.4687,pets=(a+b)*eur+c*brl,cmn=room*eur+pet*9;
  const money=n=>rub(Math.round(n));
  const full=$('fullPrice').valueAsNumber;
- const withFull=n=>Number.isFinite(full)?money(n+full):money(n)+' + Full';
+ const withFull=n=>Number.isFinite(full)?money(n+full):money(n)+' без Full';
  const air=tickets+pets+kids,final=withFull(air+cmn+extra);
  $('bill').innerHTML=[['Royal Air Maroc · два рейса',money(tickets)],['LATAM Full · 4 × 23 кг включены',fullLabel()],['Доплата за багаж детей на Royal Air Maroc',money(kids)],['Собака · три рейса',money(pets)],['Перелёты с багажом и собакой',withFull(air)],['Касабланка · номер и собака',money(cmn)],['Прочие расходы по вашей оценке',money(extra)],['Всего по оценке',final]].map(([label,value])=>'<div class="line"><span>'+label+'</span><b>'+value+'</b></div>').join('');
- $('headline').textContent=final;
+ $('headline').textContent=money(air+cmn+extra+(full||0));
+ $('headline').classList.toggle('partial',!full);
+ $('coverage').textContent=full?'Три перелёта, собака и отель · с вашей ценой Full':'Два перелёта, перевозка собаки и отель.';
 }
 function fullLabel(){
  const input=$('fullPrice');
@@ -229,7 +234,7 @@ function renderCountries(){
   const label='<b>'+flag(k)+' '+countries[k]+'</b>';
   if(!r)return '<div class="country missing">'+label+'<span>Нет подходящего тарифа</span></div>';
   const luggage=r.bag?r.bag+' кг на взрослого':new Set(r.bags.map(bagLabel)).size===1?bagLabel(r.bags[0]):'разные нормы';
-  return '<button class="country" data-country="'+k+'">'+label+'<span>'+cities(r.legs)+'<small>'+date(r.day)+' · '+duration(r.time)+' · '+luggage+(r.change?' · смена аэропорта':'')+'</small></span><strong>'+rub(r.price)+' ›</strong></button>';
+  return '<button class="country" data-country="'+k+'">'+label+'<span>'+cities(r.legs,k)+'<small>'+date(r.day)+' · '+duration(r.time)+' · '+luggage+(r.change?' · смена аэропорта':'')+'</small></span><strong>'+rub(r.price)+' ›</strong></button>';
  }).join('');
 }
 $('equal').onchange=$('findCountry').onchange=renderCountries;
@@ -264,9 +269,9 @@ function renderBest(){
   $('billLink').onclick=()=>$('sheet').close()
  };
  const lowest=minima[0][1];
- $('bargain').innerHTML='<small>МИНИМУМ ПО СТРАНАМ ↗</small><b>'+rub(lowest.price)+' · '+lowest.stops.length+' пересадки</b>Самостоятельная стыковка · '+duration(lowest.time)+' в пути';
+ $('bargain').innerHTML='<small>СРАВНИТЬ СТРАНЫ ↗</small><b>'+rub(lowest.price)+' · '+lowest.stops.length+' пересадки</b>'+duration(lowest.time)+' в пути';
  const [k,v]=Object.entries(stays).sort((a,b)=>a[1][0].price-b[1][0].price)[0];
- $('holiday').innerHTML='<small>ОСТАНОВКА НА 2–4 ДНЯ ↗</small><b>'+countries[k]+' · от '+rub(v[0].price)+'</b>Багаж на последнем рейсе и жильё отдельно';
+ $('holiday').innerHTML='<small>ОСТАНОВКА НА 2–4 ДНЯ ↗</small><b>'+countries[k]+' · от '+rub(v[0].price)+'</b>Билеты за четверых';
 }
 function renderMatrix(){
  $('matrix').innerHTML='<div class="cells headings"><b>Страна</b><b>≈ 2 дня</b><b>≈ 3 дня</b><b>≈ 4 дня</b></div>'+Object.entries(stays).sort((a,b)=>a[1][0].price-b[1][0].price).map(([k,offers])=>{
@@ -285,7 +290,7 @@ function trip(k,n,index=0){
  contact(legs[0][2],legs);
  const link=l=>'<a target="_blank" rel="noopener" href="https://www.aviasales.ru/search/'+l[0]+date(l[2]).replace('.','')+l[1]+'22">'+l[0]+' → '+l[1]+' ↗</a>';
  const lines=legs.map((l,i)=>'<div class="line"><span>'+airportInfo(l[0]).city+' → '+airportInfo(l[1]).city+'<small>'+date(l[2])+' · '+bagLabel(r.bags[i])+'</small></span><b>'+rub(r.cost[i])+'</b></div>').join('');
- openSheet(countries[k]+' · '+city,'<h3>'+time+' между рейсами</h3><p>Прилёт '+local(legs[0][3])+', вылет '+local(legs[1][2])+'. Время местное, включая контроль и дорогу до города.</p><label>Из Москвы <select id="departure">'+pick+'</select></label>'+lines+'<h3>Билеты · '+rub(r.price)+'</h3><p class="notice">Багаж до Флорианополиса нужно докупить. Уточните нормы для всей семьи. В Сан-Паулу между рейсами '+duration(r.wait[1])+'. При задержке следующий рейс можно потерять.</p>'+(k==='CN'?'<p>У рейса CA 897 возможна <a href="https://info.flightmapper.net/flight/Air_China_CCA_897" target="_blank" rel="noopener">остановка в Мадриде</a>. Проверьте условия транзита.</p>':'')+'<div class="budget" id="extra"><b>Добавьте расходы за четверых в рублях</b>'+['Багаж за весь путь','Жильё за весь срок','Все переезды'].map(t=>'<label>'+t+'<input type="number" min="0" placeholder="₽"></label>').join('')+'<strong id="tripTotal"></strong></div><div class="rail">Проверить цены '+legs.map(link).join(' ')+'</div>'+legs.map((_,i)=>legHTML(route,i,true)).join(''));
+ openSheet(countries[k]+' · '+city,'<h3>'+time+' между рейсами</h3><p>Прилёт '+local(legs[0][3])+', вылет '+local(legs[1][2])+'. Время местное, включая контроль и дорогу до города.</p><label>Из Москвы <select id="departure">'+pick+'</select></label>'+lines+'<h3>Билеты · '+rub(r.price)+'</h3><p class="notice">Багаж до Флорианополиса отдельно. Пересадка в Сан-Паулу '+duration(r.wait[1])+'. Билеты раздельные.</p>'+(k==='CN'?'<p>У рейса CA 897 возможна <a href="https://info.flightmapper.net/flight/Air_China_CCA_897" target="_blank" rel="noopener">остановка в Мадриде</a>. Проверьте условия транзита.</p>':'')+'<div class="budget" id="extra"><b>Добавьте расходы за четверых в рублях</b>'+['Багаж за весь путь','Жильё за весь срок','Все переезды'].map(t=>'<label>'+t+'<input type="number" min="0" placeholder="₽"></label>').join('')+'<strong id="tripTotal"></strong></div><div class="rail">Проверить цены '+legs.map(link).join(' ')+'</div>'+legs.map((_,i)=>legHTML(route,i,true)).join(''));
  $('departure').onchange=e=>trip(k,n,+e.target.value);
  $('extra').oninput=()=>{
   const inputs=[...$('extra').querySelectorAll('input')];
@@ -312,3 +317,17 @@ show();liveSearch(best.day);renderCountries();renderBest();renderMatrix();
 switchView(location.hash.slice(1));
 if(location.hash==='#fresh')$('other').open=true;
 if(['#compare','#dates','#choice'].includes(location.hash))$('advanced').open=true;
+
+function revealGuide(hash){
+ const guide=document.getElementById(hash.slice(1));
+ if(!guide?.matches('details.guide'))return;
+ if($('best').hidden)switchView('best');
+ guide.open=true;
+ guide.scrollIntoView();
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a)revealGuide(a.hash)
+});
+window.addEventListener('hashchange',()=>revealGuide(location.hash));
+revealGuide(location.hash);

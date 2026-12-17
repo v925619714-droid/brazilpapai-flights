@@ -91,3 +91,70 @@ dialog::backdrop{background:#002925ab}body:has(dialog[open]){overflow:hidden}.ba
 .climate{background:#e4f3ef;border-radius:14px;padding:18px}.petgrid>div{background:#f5f6ef;padding:18px;border-radius:14px}
 #familyFares .line span{flex:1;min-width:180px}.guide .line{gap:7px}
 @media(max-width:800px){#inputs,.petgrid{grid-template-columns:1fr}.guide{font-size:15px}#bill .line b{white-space:normal}#bill .line:last-child{font-size:16px}.guideNav a{padding:10px 12px;font-size:14px}.steps h4{font-size:17px}.guide h4{font-size:17px}.petgrid>div{padding:12px}.guide .line{padding:10px 0}.guide small{font-size:12px}.ticket .amount span{display:inline-block}}
+
+/* Сводка маршрута */
+nav{padding:12px 0}
+.intro{position:relative;overflow:hidden;padding:18px 0 52px}
+.intro h1{font-size:clamp(28px,4.2vw,50px);margin:0 0 9px}
+.intro p{font-size:15px}
+.art{position:absolute;right:0;bottom:0;width:36%;mask-image:linear-gradient(90deg,transparent,#000 45%,#000 85%,transparent),linear-gradient(transparent,#000 30%);mask-composite:intersect;height:100%}
+.art svg{height:100%;object-fit:cover;transform:scale(1.7)}
+.view{padding:18px 0 0}
+.view>h2{font-size:clamp(26px,3vw,34px)}
+.ticket{padding:16px;grid-template-columns:1.13fr 1fr;gap:24px;align-items:stretch}
+#pick{padding:8px 14px}
+#pick h2{font-size:clamp(26px,2.6vw,36px);margin:6px 0 18px}
+.journey{list-style:none;padding:0;margin:0 0 12px}
+.journey li{position:relative;padding:0 0 14px 23px;display:grid;grid-template-columns:1fr auto;align-items:center}
+.journey li:last-child{padding-bottom:0}
+.journey li:not(:last-child):before{content:"";position:absolute;left:5px;top:13px;height:100%;border-left:2px dotted #88bdaf}
+.journey li:after{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;background:white;border-radius:50%;border:2px solid #087c68}
+.journey li:last-child:after{background:#087c68}
+.journey span,.journey time{font-size:14px;color:#516c68;font-variant-numeric:tabular-nums}
+.journey em{grid-column:1/-1;color:#00705c;font-size:14px;font-weight:600}
+#seeBest{border:0;padding:6px 0;color:#006c5b;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.estimate{background:#e8f4ec;border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;font-size:16px}
+#headline{font-size:clamp(32px,3.8vw,48px);letter-spacing:-.05em;line-height:1.2;margin:4px 0}
+.fare{margin:16px 0 10px;padding-top:14px;border-top:1px solid #bddbd1}
+.fare p{margin:3px 0}
+.estimate a{padding:11px 20px}
+.guide,.fold,#accuracy{display:block;padding:0 21px;margin-top:10px;margin-bottom:0;border-radius:16px}
+.guide[open],.fold[open],#accuracy[open]{padding-bottom:18px}
+.guide>summary,.fold>summary{display:flex;align-items:center;gap:12px;padding:17px 0;color:#103e39;font-weight:680;list-style:none}
+.guide>summary span{margin-left:auto;color:#516c68;font-weight:400;font-size:15px}
+.guide>summary:after,.fold>summary:after{content:"+";font:24px/1 system-ui;color:#087c68}
+.fold>summary:after{margin-left:auto}
+details[open].guide>summary:after,details[open].fold>summary:after{content:"−"}
+.priceform{background:#edf5ef;border-radius:14px;padding:16px;margin:10px 0}
+.priceform label{flex-wrap:wrap}
+#fullPrice{width:205px;max-width:100%}
+#bill .line:nth-child(4){background:none;border-bottom:1px solid #dae7df;border-radius:0;padding:10px 0;font-weight:400}
+#bill .line:nth-child(5){background:#e2f1e7;border-radius:12px;padding:12px}
+.cells button:hover{background:#e8f4ec;border-color:#76b9a7}
+.country strong,.cells button b{color:#006452}
+mark{color:#005c4a;background:#d3f0e2;border-radius:4px;padding:0 3px;font-weight:650}
+#accuracy{margin-bottom:26px}
+dialog{scrollbar-gutter:stable}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:960px){.art{display:none}.ticket{gap:10px}.journey time{font-size:13px}#pick{padding:6px}.estimate{padding:16px}}
+@media(max-width:800px){
+.ticket{grid-template-columns:minmax(0,1fr);padding:12px}
+.intro{padding:13px 0 42px}.intro p{font-size:13px;display:block;margin:0}
+.intro h1{font-size:clamp(21px,6.6vw,34px);margin-bottom:5px}
+.journey li{padding:0 0 9px 18px;font-size:15px}
+.journey span,.journey time{font-size:12px}.journey em{font-size:13px}
+.journey{margin:0}.journey li:after{top:5px}
+#pick h2{margin:4px 0 12px;font-size:24px}
+#pick small,.estimate small{font-size:12px}
+.estimate{font-size:14px}.fare{margin:10px 0 6px;padding-top:9px}
+.estimate a{width:100%;text-align:center}
+.guide,.fold,#accuracy{padding:0 14px}.guide>summary span{display:none}
+.guide>summary,.fold>summary{font-size:16px;justify-content:space-between;padding:15px 0}
+.view{padding-top:12px}.priceform{padding:12px}
+}
+@media(max-width:405px){.journey span{display:none}.journey time{font-size:11px}#pick h2{font-size:21px}}
+
+#headline.partial:after{content:"без билета LATAM";display:inline-block;font-size:14px;letter-spacing:0;margin-left:12px;color:#805212;background:#ffedbe;border-radius:8px;padding:6px 9px;vertical-align:middle}
+@media(max-width:480px){#headline.partial:after{font-size:12px;margin-left:7px;padding:5px}}
+@media(max-width:400px){#headline.partial:after{display:block;width:fit-content;margin:4px 0}}
+#other,#advanced,#accuracy,#fresh,#dates,#liveDays,#choice{scroll-margin-top:84px}
