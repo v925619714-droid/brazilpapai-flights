@@ -54,10 +54,10 @@ function map(r){
  $('map').innerHTML=svg;$('caption').textContent=codes.map(code=>airportInfo(code).city).join(' · ')+'  /  '+fareText(r)
 }
 const fareText=r=>rub(r.price)+(r.plus?' +':'');
-function legHTML(r,i){
+function legHTML(r,i,tutu=false){
  const [a,b,x,y,no]=r.legs[i],s=r.stops[i],operating=audit[r.idx][2][i];
  const stamp=(code,t)=>'<div class="point"><time>'+t.slice(11)+'<span>'+date(t)+'</span></time>'+airportHTML(code)+'</div>';
- const route='<div class="flight"><div class="flightline"><b>'+no+' · '+flightCarrier(no.split(' ')[0])+'</b><span>Багаж · '+bagLeg(r.idx,i)+'</span></div>'+(operating?'<p>Выполняет '+operating+'</p>':'')+stamp(a,x)+stamp(b,y)+'</div>';
+ const route='<div class="flight"><div class="flightline"><b>'+no+' · '+flightCarrier(no.split(' ')[0])+'</b><span>Багаж · '+(tutu?'условия Туту выше':bagLeg(r.idx,i))+'</span></div>'+(operating?'<p>Выполняет '+operating+'</p>':'')+stamp(a,x)+stamp(b,y)+'</div>';
  if(!s)return route;
  const next=r.legs[i+1][0];
  let warnings=[];
@@ -83,7 +83,7 @@ function detail(){
  const diff=r.price-Math.min(...ordered.map(v=>v.price));
  const delta=diff?'На '+rub(diff)+' дороже самого дешёвого тарифа в выборке.':'Минимальный тариф в этой выборке.';
  const more=r.price>r.base?'<p class="attention">Выбран другой тариф на те же рейсы. Разница с исходной ценой '+rub(r.base)+' составляет '+rub(r.price-r.base)+' за семью. Она уже включена в стоимость билетов.</p>':'';
- $('choice').innerHTML='<small>'+date(r.day)+'.2027 · '+(countries[via]||'Все страны')+' · 4 пассажира</small><h3>'+fareText(r)+' · '+duration(r.time)+'</h3><p>'+delta+' Время местное. '+(r.self?'Самостоятельная пересадка. Уточните повторную регистрацию и получение багажа.':'Проверьте, оформляются ли рейсы единым билетом.')+'</p>'+more+(r.plus?'<p class="attention">Цена без возможных доплат за багаж. Сумма пока неполная.</p>':'')+r.legs.map((_,i)=>legHTML(r,i)).join('')+'<div class="checks"><a target="_blank" rel="noopener" href="https://travel.yandex.ru/avia/search/result/?adult_seats=2&children_seats=2&fromId=c54&infant_seats=0&klass=economy&oneway=1&salesChannel=B2C&toId=s9624788&when='+r.day+'">Проверить цену на Яндексе</a><a target="_blank" rel="noopener" href="https://www.aviasales.ru/search/SVX'+date(r.day).replace('.','')+'FLN22">Сравнить на Авиасейлс</a><a href="#dates">К календарю</a></div>';
+ $('choice').innerHTML='<small>'+date(r.day)+'.2027 · '+(countries[via]||'Все страны')+' · 4 пассажира</small><h3>'+fareText(r)+' · '+duration(r.time)+'</h3><p>'+delta+' Время местное. '+(r.self?'Самостоятельная пересадка. Уточните повторную регистрацию и получение багажа.':'Проверьте, оформляются ли рейсы единым билетом.')+'</p>'+more+(r.plus?'<p class="attention">Цена без возможных доплат за багаж. Сумма пока неполная.</p>':'')+r.legs.map((_,i)=>legHTML(r,i)).join('')+'<div class="checks"><a target="_blank" rel="noopener" href="https://travel.yandex.ru/avia/search/result/?adult_seats=2&children_seats=2&fromId=c54&infant_seats=0&klass=economy&oneway=1&salesChannel=B2C&toId=s9624788&when='+r.day+'">Проверить цену на Яндексе</a><a target="_blank" rel="noopener" href="https://www.aviasales.ru/search/SVX'+date(r.day).replace('.','')+'FLN22">Сравнить на Авиасейлс</a>'+tutuLink(r.day,'Поиск на Туту')+'<a href="#dates">К календарю</a></div>';
  $('luggage').innerHTML=bagsHTML(r.idx);
  $('contact').href='https://t.me/volbir_ai?text='+encodeURIComponent('#БразилПапай Хочу бесплатный разбор маршрута.\nСмотрю вариант '+date(r.day)+'.2027 · '+r.legs.map(l=>l[4]).join(' / ')+'\nОткуда и куда — \nДаты — \nВзрослые и возраст детей — \nБагаж — '+$('weight').value+' кг\nПитомец — \nБюджет — ');
  budget()
@@ -108,3 +108,19 @@ document.addEventListener('bagchange',budget);
 $('petFilter').addEventListener('change',()=>{if($('petFilter').checked&&$('pet').value==='0')$('pet').value='';budget()});
 document.querySelector('[href="#animals"]').onclick=e=>{e.preventDefault();if($('animals')){$('animals').open=true;$('animals').scrollIntoView()}else $('choice').scrollIntoView()};
 show();
+
+function tutuLink(day,label){
+ const code=date(day).replace('.','')+day.slice(0,4);
+ return '<a target="_blank" rel="noopener" href="https://avia.tutu.ru/f/Ekaterinburg/Florianopolis/?class=Y&travelers=2.4-5&route%5B0%5D=29-'+code+'-1863">'+label+'</a>';
+}
+const quotes=[
+ [985,1596520,'В Дубае прилёт в терминал 2, вылет из терминала 3. Уточните у перевозчика, где садиться на трансфер и нужно ли забирать багаж.'],
+ [2176,1604650,'В Рио всего 1 ч 45 мин до внутреннего рейса. До покупки уточните порядок прохождения контроля и повторной сдачи багажа.'],
+ [2376,1515759,'В Сан-Паулу на пересадку 5 ч 15 мин. Прилёт во Флорианополис уже 2 марта в 00:10. Проверьте ночной трансфер и время заселения.'],
+ [2694,1596520,'В Дубае ночная пересадка на 18 часов. До бронирования отеля уточните, сможете ли вы выйти из транзитной зоны.']
+];
+$('quotes').innerHTML=quotes.map(([idx,price,note])=>{
+ const r=all[idx],city=r.legs[1][1]==='GRU'?'Сан-Паулу':'Рио-де-Жанейро';
+ return '<details><summary>'+date(r.day)+' · Дубай → '+city+' · '+rub(price)+'</summary><p>Туту · '+rub(price)+'<br>Архив Яндекса · '+rub(r.base)+'<br>В пути '+duration(r.time)+'</p><p>'+note+'</p>'+r.legs.map((_,i)=>legHTML(r,i,true)).join('')+tutuLink(r.day,'Повторить поиск на Туту')+'</details>';
+}).join('');
+$('repeat').innerHTML=['2027-02-19',...days,'2027-03-02'].filter(d=>!quotes.some(([i])=>all[i].day===d)).map(d=>tutuLink(d,date(d))).join('');

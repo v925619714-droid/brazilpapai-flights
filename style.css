@@ -26,3 +26,8 @@ time span{display:block;color:#507669;font-weight:500;font-size:15px}
 #accuracy{background:#fff;border:1px solid #d5e0dc;border-radius:18px;padding:20px;margin-top:18px}.scroll{overflow:auto}table{width:100%;text-align:left;border-collapse:collapse;font-size:15px}td,th{padding:9px;border-bottom:1px solid #d5e0dc}
 #dates{scroll-margin:140px}#dates button{min-width:112px}
 @media(max-width:850px){.itinerary{grid-template-columns:100%}.controls label{width:100%}.rail button{margin:0}.tools{font-size:15px}.point{grid-template-columns:56px 1fr;gap:9px;padding:12px}time{font-size:17px}.bp-place strong{font-size:16px}.flightline{padding:12px}.controls{padding:14px}.controls select{font-size:14px;width:100%}#luggage,.budget{padding:15px}.budget input{width:95px}}
+#fresh small{color:#006651}
+#quotes details{background:white;border:1px solid #cbdbd4;border-radius:14px;padding:16px;margin:9px 0}
+#quotes summary{color:#006651}
+#repeat a{padding:9px 12px;border:1px solid #cbdbd4;border-radius:12px}
+#repeat{display:flex;flex-wrap:wrap;gap:8px}#quotes .point{min-width:0;overflow-wrap:anywhere}
