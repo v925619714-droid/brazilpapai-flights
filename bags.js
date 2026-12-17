@@ -1,5 +1,5 @@
 (()=>{
-const names={"WZ": "Red Wings", "W6": "Wizz Air", "UX": "Air Europa", "AD": "Azul Brazilian Airlines", "G3": "Gol", "J2": "Азербайджан Хава Йоллары", "VY": "Vueling airlines", "TP": "Tap", "TK": "Turkish Airlines", "LA": "LATAM Airlines", "V7": "Volotea", "AZ": "ITA Airways", "DP": "Победа", "SU": "Аэрофлот", "BA": "British Airways", "ET": "Ethiopian Airlines", "IB": "Iberia", "U6": "Уральские авиалинии", "FV": "Россия", "EK": "Emirates", "QR": "Qatar Airways", "PC": "Pegasus", "TO": "Transavia France", "2S": "Southwind Airlines", "VF": "Ajet", "5N": "Smartavia", "AT": "Royal Air Maroc", "XQ": "SunExpress", "R3": "Якутия", "LO": "Lot", "A3": "Aegean Airlines", "AF": "Air France", "UT": "ЮТэйр", "FZ": "Flydubai", "U2": "Easyjet", "W4": "Wizz Air Malta", "S7": "S7 Airlines", "A4": "Азимут", "N4": "Nordwind", "B2": "Белавиа", "3F": "FLYONE Armenia", "RO": "Tarom", "JU": "Air Serbia", "LH": "Lufthansa", "OS": "Austrian", "KL": "KLM", "EY": "Etihad Airways", "W9": "Wizz Air UK"};
+const names={"JU":"Air Serbia","DV":"SCAT","GF":"Gulf Air","B2":"Белавиа","EY":"Etihad Airways","HY":"Uzbekistan Airways","CA":"Air China","MS":"EgyptAir","WZ": "Red Wings", "W6": "Wizz Air", "UX": "Air Europa", "AD": "Azul Brazilian Airlines", "G3": "Gol", "J2": "Азербайджан Хава Йоллары", "VY": "Vueling airlines", "TP": "Tap", "TK": "Turkish Airlines", "LA": "LATAM Airlines", "V7": "Volotea", "AZ": "ITA Airways", "DP": "Победа", "SU": "Аэрофлот", "BA": "British Airways", "ET": "Ethiopian Airlines", "IB": "Iberia", "U6": "Уральские авиалинии", "FV": "Россия", "EK": "Emirates", "QR": "Qatar Airways", "PC": "Pegasus", "TO": "Transavia France", "2S": "Southwind Airlines", "VF": "Ajet", "5N": "Smartavia", "AT": "Royal Air Maroc", "XQ": "SunExpress", "R3": "Якутия", "LO": "Lot", "A3": "Aegean Airlines", "AF": "Air France", "UT": "ЮТэйр", "FZ": "Flydubai", "U2": "Easyjet", "W4": "Wizz Air Malta", "S7": "S7 Airlines", "A4": "Азимут", "N4": "Nordwind", "B2": "Белавиа", "3F": "FLYONE Armenia", "RO": "Tarom", "JU": "Air Serbia", "LH": "Lufthansa", "OS": "Austrian", "KL": "KLM", "EY": "Etihad Airways", "W9": "Wizz Air UK"};
 window.flightCarrier=code=>names[code]||code;
 const rules={
 U2:['Обычных питомцев не перевозят. Исключения для признанных собак-помощников.','www.easyjet.com/en/help/baggage/restricted-and-unusual-items'],
@@ -49,6 +49,13 @@ window.bagCost=idx=>{
   if(fees.has(key(idx,i)))extra+=fees.get(key(idx,i));else pending=true
  });
  return {extra,pending}
+};
+window.petDetails=operators=>{
+ const codes={'Ethiopian Airlines':'ET','GOL Linhas Aereas Inteligentes':'G3','Qatar Airways':'QR','LATAM Airlines Brasil':'LA','Emirates':'EK'};
+ return '<details class="pets"><summary>С питомцем · правила на этих рейсах</summary><p>Для кошек и собак в салоне. Вес с переноской. Подтвердите место и стоимость на каждом участке до покупки.</p>'+[...new Set(operators)].map(name=>{
+  const rule=rules[codes[name]];
+  return '<p><b>'+name+'</b><br>'+(rule?rule[0]+' '+link(rule[1],'Условия перевозчика'):'Запросите условия у перевозчика.')+'</p>'
+ }).join('')+link('www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil','Ввоз питомца в Бразилию')+'</details>'
 };
 const carrier=l=>l[4].split(' ')[0];
 function charges(idx){
