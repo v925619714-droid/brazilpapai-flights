@@ -1,12 +1,11 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Москва → Флорианополис · БразилПапай</title><meta name="description" content="Как мы выбираем перелёт из Москвы в Бразилию. Цены для семьи, пересадки и багаж по странам и датам.">
-<link rel="stylesheet" href="style.css?v=moscow2">
-<header><nav><b><i>✈</i> БразилПапай</b><div><a href="#fresh">Цены</a><a href="#compare">Маршруты</a><a href="#accuracy">Методика</a></div><a class="order" href="#apply">Бесплатный разбор ↗</a></nav>
-<section class="hero"><div><small>ПУТЕВЫЕ ЗАМЕТКИ &nbsp; / &nbsp; ФЕВРАЛЬ — МАРТ 2027</small>
-<h1>Из Москвы<br>в <em>Бразилию</em></h1>
-<p>Летим во Флорианополис с двумя детьми. Сравниваю, где дешевле пересесть, хватит ли времени на багаж и во сколько семье обойдётся вся дорога.</p>
-<a class="cta" href="#fresh">Посмотреть цены ↓</a> <a class="sub" href="#compare">Подобрать маршрут</a></div>
-<svg viewBox="0 0 580 390" role="img" aria-label="Иллюстрация побережья Флорианополиса на закате">
+<link rel="stylesheet" href="style.css?v=decisions">
+<header><nav><b><i>✈</i> БразилПапай</b><a class="order" href="#apply">Бесплатный разбор ↗</a></nav>
+<section class="intro"><h1>Москва <span>→</span> Флорианополис</h1><p>Бразилия · февраль — март 2027 · в одну сторону</p><p>2 взрослых и 2 детей · эконом · цены за четверых</p></section></header>
+<main><div id="switch"><button data-view="best">Мой выбор</button><button data-view="cheap">По странам</button><button data-view="stay">На 2–4 дня</button></div>
+<section id="best" class="view">
+<div class="ticket"><div id="pick"></div><div class="art"><svg viewBox="0 0 580 390" role="img" aria-label="Иллюстрация побережья Флорианополиса на закате">
 <defs>
 <clipPath id="window"><rect width="580" height="390" rx="34"/></clipPath>
 <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#50bfbc"/><stop offset=".55" stop-color="#fee296"/><stop offset="1" stop-color="#ff9963"/></linearGradient>
@@ -28,31 +27,44 @@
 <text transform="translate(223 99) rotate(147)" fill="#073f3b" font-size="52">✈</text>
 <g transform="translate(331 286)"><path fill="#fff7db" d="M0 0L15 -32V0M18 0V-25L30 0"/><path fill="#064943" d="M-3 3H34L29 9H3"/></g>
 <rect x="14" y="338" width="281" height="38" rx="18" fill="#063e39"/><text fill="#fff" x="30" y="363" font-size="16" font-weight="700" letter-spacing="2">ФЛОРИАНОПОЛИС · FLN</text></g></svg>
-</section></header>
-<main><section id="fresh"><small>ТУТУ &nbsp; / &nbsp; ПОИСК 17 ДЕКАБРЯ 2026</small><h2>Когда выгоднее вылететь?</h2>
+</div></div>
+<div class="shortcuts"><button data-view="cheap" id="bargain"></button><button data-view="stay" id="holiday"></button></div>
+<details class="fold" id="other"><summary>Цены Туту по датам и все найденные рейсы</summary><section id="fresh"><small>ТУТУ &nbsp; / &nbsp; ПОИСК 17 ДЕКАБРЯ 2026</small><h2>Когда выгоднее вылететь?</h2>
 <p>Москва → Флорианополис, в одну сторону. Цены за двоих взрослых и детей 4 и 5 лет в экономклассе с багажом. Нажмите на дату, чтобы увидеть рейсы.</p>
 <div id="liveDays"></div><div id="liveQuotes"></div>
 <p id="sourceNote"></p></section>
-<section id="compare"><small>ЯНДЕКС ПУТЕШЕСТВИЯ &nbsp; / &nbsp; АРХИВ 15 ДЕКАБРЯ 2026</small><h2>Какой маршрут выбрать?</h2>
+</details></section>
+<section id="cheap" class="view" hidden><small>ЦЕНЫ ЗА ЧЕТВЕРЫХ</small><h2>Где дешевле пересесть?</h2>
+<p>Нажмите на страну, чтобы открыть самый дешёвый маршрут через неё. Один маршрут может попасть в несколько строк.</p>
+<div class="filterline"><label>Страна <select id="findCountry"><option value="">Все страны</option></select></label><label><input id="equal" type="checkbox"> Везде одинаковый багаж от 23 кг</label></div>
+<p class="hint">Билеты до доплат · Яндекс 15.12 и Туту 17.12.2026</p>
+<div id="minima"></div></section>
+<section id="stay" class="view" hidden><small>ОСТАНОВКА ПО ПУТИ</small><h2>Где остановиться по пути?</h2>
+<p>Выберите цену, чтобы посмотреть даты. Указан минимум за 4 человек до Флорианополиса.</p>
+<div class="notice">Отдельные билеты. Багаж из Сан-Паулу, жильё и транспорт — за доплату.</div>
+<div id="matrix"></div><p class="hint">Считаю от прилёта до вылета, от 48 до 96 часов с округлением до ближайших суток. Прочерк означает, что подходящей связки в выборке нет. Перед выходом в город проверьте условия въезда. Яндекс, 16 декабря и Туту, 17 декабря 2026.</p></section>
+<details class="fold wide" id="advanced"><summary>Все маршруты Яндекса · багаж, животные и калькулятор</summary><section id="compare"><small>ЯНДЕКС ПУТЕШЕСТВИЯ &nbsp; / &nbsp; АРХИВ 15 ДЕКАБРЯ 2026</small><h2>Фильтры и бюджет поездки</h2>
 <p>Здесь больше стран и тарифов с данными по каждому рейсу. Цены в архиве могли измениться. Ссылки для повторного поиска есть в каждой карточке.</p>
-<div id="tabs"><button>Удобно с детьми</button><button>Дешевле всего</button><button>Посмотреть страну</button></div><p id="method"></p>
-<div class="controls"><label>Вылет из <select id="origin"><option value="">Любого аэропорта Москвы</option><option value="SVO">Шереметьево</option><option value="DME">Домодедово</option><option value="VKO">Внуково</option><option value="ZIA">Жуковского</option></select></label>
+<div id="tabs"><button>Удобно с детьми</button><button>Дешевле всего</button></div><p id="method"></p>
+<div class="controls"><label>Через <select id="through"><option value="">Любую страну</option></select></label><label>Вылет из <select id="origin"><option value="">Любого аэропорта Москвы</option><option value="SVO">Шереметьево</option><option value="DME">Домодедово</option><option value="VKO">Внуково</option><option value="ZIA">Жуковского</option></select></label>
 <label>Чемодан на пассажира <select id="weight"><option value="10" >10 кг</option><option value="12" >12 кг</option><option value="15" >15 кг</option><option value="20" >20 кг</option><option value="23" selected>23 кг</option><option value="25" >25 кг</option><option value="30" >30 кг</option><option value="32" >32 кг</option></select></label>
 <label>Багаж на маршруте <select id="rule"><option value="same">Одинаковая норма везде</option><option value="enough">Вес проходит на всех рейсах</option><option value="manual">Включая варианты с доплатой</option></select></label>
 <label><input type="checkbox" id="single"> Без смены аэропорта</label>
 <label><input type="checkbox" id="protectedOnly"> Без отметки о самостоятельной пересадке</label>
 <label><input id="petFilter" type="checkbox"> С питомцем в салоне · скрыть известные запреты</label>
-</div><div class="rail"><button id="clearFilters">Сбросить фильтры</button><a href="#liveDays">К датам Туту</a><a href="#dates">Цены по странам и датам</a><a href="#animals">С животными</a></div>
+</div><div class="rail"><button id="clearFilters">Сбросить фильтры</button><a href="#fresh">К датам Туту</a><a href="#dates">Цены по датам</a><a href="#animals">С животными</a></div>
 <div class="tools"><div id="count"></div><div id="pager"><button id="prev" aria-label="Предыдущий вариант">‹</button><span id="position"></span><button id="next" aria-label="Следующий вариант">›</button></div></div>
 <div class="grid itinerary"><article id="choice"></article><aside><div class="atlas"><svg viewBox="-65 -70 190 109" id="map" role="img" aria-label="Схема маршрута"></svg><div id="caption"></div></div><div id="luggage"></div><div class="budget"><h3>Сколько заложить на дорогу?</h3><p>Добавьте свои оценки на всю семью. Суммы в рублях.</p>
 <label>Стоимость ночи<input type="number" min="0" placeholder="₽" id="rate"></label><label>Число ночей<input type="number" min="0" placeholder="0" id="nights"></label><label>Все переезды<input type="number" min="0" placeholder="₽" id="rides"></label><label>Перевозка животных<input type="number" min="0" placeholder="₽" id="pet" value="0"></label><hr><div id="total" aria-live="polite"></div></div></aside></div>
 </section>
-<section><h2>Цена по дням вылета</h2><p>Выберите страну и дату. В календаре показаны тарифы на четверых. Знак «+» означает, что возможные доплаты не включены. Один маршрут может проходить через несколько стран.</p>
-<p id="calendarMode"></p><button id="lowest">Показать минимумы</button><div id="dates"></div><button id="reset">Сбросить фильтры</button><div id="list"></div></section>
+<section><h2>Цена по дням вылета</h2><p>Выберите дату. В календаре показаны тарифы на четверых. Знак «+» означает, что возможные доплаты не включены. Один маршрут может проходить через несколько стран.</p>
+<p id="calendarMode"></p><button id="lowest">Показать минимумы</button><div id="dates"></div><button id="reset">Сбросить фильтры</button></section>
+</details>
+<dialog id="sheet" aria-label="Подробности маршрута"><div class="bar"><b id="sheetTitle"></b><button id="close" aria-label="Закрыть">×</button></div><div id="sheetContent"></div></dialog>
 <section id="accuracy"><small>ИСТОЧНИКИ И ОГРАНИЧЕНИЯ</small><h3>Как я сверял рейсы</h3>
 <p>Для меня важна вся дорога от Москвы до Флорианополиса. Я сравниваю аэропорты, номера рейсов, даты и местное время на каждом участке. Долгая пересадка может потребовать ночёвки, короткая оставляет меньше времени на контроль и багаж.</p>
 <details><summary>Что попало в выборку</summary><p>В архиве Яндекс Путешествий за 20 февраля — 1 марта было 1 278 маршрутов. У 925 нашлись тарифы с отметкой о багаже на всех участках после отсева противоречивых данных. При неизвестном весе используйте режим с доплатой. Возраст детей в архиве не указан.</p>
 <p>На Туту я открыл предложения с багажом в первой выдаче на каждую дату. Для каждого показана базовая цена в карточке тарифа за четверых. Суммы у разных продавцов могут относиться к разным условиям обмена, багажа и возврата. Наличие мест до оплаты не гарантировано.</p>
-<a href="https://github.com/brazilpapai/brazilpapai.github.io/tree/flights">Данные и методика на GitHub</a></details></section></main>
+<a href="https://github.com/brazilpapai/brazilpapai.github.io/tree/flights">Данные и методика на GitHub</a><p>Для остановок использую отдельные предложения из Москвы до города пересадки и оттуда до Гуарульоса. В Сан-Паулу оставляю от 4 до 24 часов между билетами из одного аэропорта. Это мой запас времени, достаточность стыковки не гарантирована. Цены не обновляются автоматически.</p></details></section></main>
 <footer id="apply"><section><small>БРАЗИЛПАПАЙ &nbsp; / &nbsp; ЛИЧНЫЙ РАЗБОР</small><h2>Разберу ваш маршрут бесплатно за подписку</h2><p>Подпишитесь на канал и напишите мне в Telegram. Укажите города, даты, возраст детей, багаж и бюджет. Я проверю подписку вручную и за три дня сравню варианты для одной поездки. Беру до пяти заявок в неделю.</p><a class="cta" href="https://t.me/Brazilpapai">1. Подписаться на канал</a> <a class="cta second" id="contact" href="https://t.me/volbir_ai">2. Написать @volbir_ai</a></section></footer>
-<script src="data.js?v=moscow2"></script><script src="audit.js?v=moscow2"></script><script src="conflicts.js?v=moscow2"></script><script src="alternatives.js?v=moscow2"></script><script src="airports.js?v=moscow2"></script><script src="bags.js?v=moscow2"></script><script src="app.js?v=moscow2"></script></html>
+<script src="data.js?v=decisions"></script><script src="audit.js?v=decisions"></script><script src="conflicts.js?v=decisions"></script><script src="alternatives.js?v=decisions"></script><script src="airports.js?v=decisions"></script><script src="bags.js?v=decisions"></script><script src="stays.js?v=decisions"></script><script src="app.js?v=decisions"></script></html>
